@@ -9,8 +9,8 @@
     <link rel="manifest" href="manifest.json">
     <!-- <link rel="icon" type="image/png" sizes="64x64" href="favicon-64x64.png"> -->
     <title>rpnlatex</title>
-    <script type="module" crossorigin src="./assets/index-CifNxIWg.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CHZZJ-VU.css">
+    <script type="module" crossorigin src="./assets/index-CBQ5APwp.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cmw0gTo6.css">
   </head>
   <body id="body">
     <noscript>You need to enable JavaScript to run this app.</noscript>
@@ -21,9 +21,11 @@
     <!-- The entire user manual is inline here, to be unhidden at runtime when requested.
          This #helptext node will be moved into #help_content once the app is initialized. -->
     <div id="helptext" style="display: none;">
-      <div class="version_info">rpnlatex v1.5.2</div>
-      <div class="version_info">pyodide v314.0.2</div>
-      <div class="version_info">sympy v1.15.0.dev0</div>
+      <div class="version_info">
+        <div class="version_item">rpnlatex v1.5.2</div>
+        <div class="version_item">pyodide v314.0.8</div>
+        <div class="version_item">sympy v1.15.0.rc3</div>
+      </div>
       <h1>User Guide</h1>
       <p>
         Scroll this text up and down with
@@ -41,19 +43,19 @@
         you can transfer it to the document for storage.
       </p>
       <p>
-        Expressions are entered using <em>reverse Polish notation</em> (RPN) which means
+        Expressions are entered using a postfix <em>reverse Polish notation (RPN)</em> which means
         that operands come before their operators.  For example, to enter the expression <code>a+b</code> you would
         first type
         <span class="k">a</span> then <span class="k">b</span>
         followed by <span class="k">+</span> to apply the addition operation.
       </p>
       <p>
-        The stack is displayed bottom-up: the item most recently placed on the stack
-        (called the &quot;stack top&quot;) is the one shown at the bottom of the screen.
-        The older items are stacked up above it.
-        Editor operations always work with the first few items on the stack.
-        In this user guide, the labels <em>x</em>, <em>y</em> and <em>z</em> are usually
-        used to refer to these first few items.
+        The stack is displayed bottom-up: the item most recently <em>pushed</em> onto the stack
+        (called the &quot;stack top&quot;) is the one shown at the bottom of the stack area.
+        The older items are stacked up above it.  Editor operations typically work with the first
+        few items on the stack, <em>popping</em> their operand(s) and then pushing their result.
+        In this user guide, the labels <strong><em>x</em></strong>, <strong><em>y</em></strong>
+        and <strong><em>z</em></strong> are usually used to refer to these first few items.
       </p>
       <p>
         The items on the stack have a small colored <em>type indicator bar</em>
@@ -94,22 +96,28 @@
         </li>
         <li>
           <span class="k">a-z</span> <span class="k">A-Z</span> <span class="k">0-9</span>
-          Place a single letter or digit onto the stack.
+          Push a single letter or digit onto the stack.
         </li>
         <li>
           <span class="k">+</span> <span class="k">-</span>
           <span class="k">&lt;</span> <span class="k">&gt;</span>
-          Join two expressions with the corresponding operator between them.
+          Join two expressions with the corresponding operator between them:
+          <code>x\enspace y \Rightarrow x+y</code>
         </li>
         <li>
           <span class="k">&nbsp;</span> <em>(space)</em>
-          Concatenate the top two stack items.  This can be used to &quot;implicitly&quot;
+          Concatenate the top two stack items: <code>x\enspace y \Rightarrow xy</code>.
+          This can be used to &quot;implicitly&quot;
           multiply terms together (as in <code>xy</code>), and to create longer integers
           from individual digits (<code>1\enspace 2 \Rightarrow 12</code>).
+          Parentheses will be inserted automatically when unambiguously required:
+          <code>x\enspace y+1 \Rightarrow x(y+1)</code>.
         </li>
         <li>
           <span class="k">Shift Space</span>
-          Concatenate the top three stack items.  Same as <span class="k">&nbsp;</span><span class="k">&nbsp;</span>.
+          Concatenate the top two items but suppress automatic parenthesization:
+          <code>x\enspace y+1 \Rightarrow xy+1</code>.
+          Normally not needed.
         </li>
         <li>
           <span class="k">^</span> or <span class="k">`</span> <em>(backtick)</em>
@@ -120,28 +128,35 @@
         </li>
         <li>
           <span class="k">Backspace</span>
-          Drop the top item from the stack.
+          Drop the top item from the stack:
+          <code>x \Rightarrow</code>
         </li>
         <li>
           <span class="k">Shift&nbsp;Backspace</span>
-          Drop the secondmost top item from the stack.
+          Drop the secondmost top item from the stack:
+          <code>x\enspace y \Rightarrow y</code>
         </li>
         <li>
           <span class="k">(</span> <span class="k">[</span> <span class="k">{</span>
-          Enclose the stack top in paired delimiters: <code>(x), [x], \{x\}</code>.
+          Enclose the stack top in paired delimiters: <code>x \Rightarrow (x), [x], \{x\}</code>.
           These delimiters automatically adjust to fit their contents.
         </li>
         <li>
           <span class="k">]</span>
-          Apply a <strong>bold font</strong> to the stack top.
+          Apply a <strong>bold font</strong> to the stack top:
+          <code>x \Rightarrow \boldsymbol{x}</code>
         </li>
         <li>
           <span class="k">!</span>
-          Append a <kbd>!</kbd> to the stack top (factorial notation).
+          Factorial notation: <code>x \Rightarrow x!</code>
         </li>
         <li>
           <span class="k">&uarr;</span> <span class="k">&darr;</span>
           <em>(up+down arrows)</em> Move the document selection indicator up or down.
+        </li>
+        <li>
+          <span class="k">PageUp</span> <span class="k">PageDown</span>
+          Move the document selection indicator by 5 items at a time.
         </li>
         <li>
           <span class="k">&larr;</span> <span class="k">&rarr;</span>
@@ -188,7 +203,7 @@
         <li>
           <span class="k">\</span>
           Input a longer character string or formula with
-          <a href="#help_math_entry">math entry</a> mode.
+          <a href="#help_algebraic_entry">algebraic entry</a> mode.
         </li>
         <li>
           <span class="k">\</span><span class="k">\</span>
@@ -265,7 +280,10 @@
       <ul class="keybindings">
         <li><span class="k">i</span> <code>x \Rightarrow ix</code></li>
         <li><span class="k">p</span> <code>x \Rightarrow \pi x</code></li>
-        <li><span class="k">P</span> <code>x \Rightarrow 2\pi x</code></li>
+        <li>
+          <span class="k">t</span> <code>x \Rightarrow 2\pi x</code>
+          <em>(&quot;<strong>t</strong>au&quot;, <code>\tau = 2\pi</code>)</em>
+        </li>
       </ul>
       <p>
         Coefficient mode can also be used to divide by a digit rather than multiply.
@@ -285,17 +303,20 @@
         <code>x\Rightarrow -x/3</code>.
       </p>
 
-      <h2 id="help_math_entry">
-        <span class="k">\</span> Math Entry
+      <h2 id="help_algebraic_entry">
+        <span class="k">\</span> Algebraic Entry
       </h2>
       <p>
-        The <span class="k">\</span> prefix starts <em>math entry</em> mode.  A small input field
+        The <span class="k">\</span> prefix starts <em>algebraic entry</em> mode.  A small input field
         will be shown where you can type a number or a simple math expression in traditional algebraic (infix) notation.
         <span class="k">Enter</span> will parse what you have typed and put it on the stack.
         A malformed expression will signal an error; allowed expressions include:
       </p>
       <ul>
-        <li>Numbers such as <kbd>3, -10, 5.12</kbd></li>
+        <li>
+          Numbers such as <kbd>3, -10, 5.12</kbd>.  This algebraic entry mode is the easiest
+          way to create decimals or numbers longer than a couple digits.
+        </li>
         <li>
           Single- or multi-letter variable or function names such as <kbd>x, abc</kbd>.
           Multi-letter variables are typeset in a roman (non-italic) font.
@@ -309,7 +330,7 @@
         </li>
         <li>
           Infix expressions use the usual math syntax: <kbd>x+2y-z</kbd>.
-          Supported are: <kbd>+, -, *, /</kbd> and <kbd>^</kbd> for powers;
+          Supported are: <kbd>+, -, *, /</kbd> and <kbd>^</kbd> (for powers);
           equations and comparisons may be written using:
           <kbd>x=y, x!=y, x&lt;y, x&gt;y, x&lt;=y, x&gt;=y</kbd>.
           Full-size fractions use: <kbd>x//y</kbd>
@@ -341,10 +362,10 @@
       </ul>
       <p>
         <span class="k">Esc</span> (or <span class="k">Ctrl&nbsp;z</span>)
-        will cancel math entry mode.
+        will cancel algebraic entry mode.
       </p>
       <p>
-        This math entry mode is entirely optional; all the above forms can be
+        This algebraic entry mode is entirely optional; all the above forms can be
         entered using stack-based operations instead.  This mode is provided
         as a convenience.
       </p>
@@ -361,7 +382,7 @@
         will typeset your entry in a roman (non-italic) font instead of the normal italic math font,
         and it will not be parsed as a math expression, so you can use any text you want.  This can be
         used to include normal English words or phrases in math expressions.
-        <a href="#help_placeholders">Placeholders</a> can also be included by writing <kbd>[]</kbd>.
+        <a href="#help_placeholders">Placeholders</a> can still be included by writing <kbd>[]</kbd>.
       </p>
       <p>
         <strong>NOTE:</strong> The <a href="#conjunction_anchor"><em>conjunction</em></a>
@@ -429,7 +450,7 @@
       </h2>
       <p>
         The <span class="k">&quot;</span> prefix starts <em>text entry</em> mode which
-        is similar to <a href="#help_math_entry">math entry</a> but creates <em>text objects</em>.
+        is similar to <a href="#help_algebraic_entry">algebraic entry</a> but creates <em>text objects</em>.
         Text objects are shown with a blue bar to the left (instead of grey) and differ from normal
         math objects in some important ways:
       </p>
@@ -443,7 +464,7 @@
           and will wrap around to multiple lines if needed.
         </li>
         <li>
-          Inline math expressions of the kind allowed in <em>math entry</em> mode
+          Inline math expressions of the kind allowed in <em>algebraic entry</em> mode
           can be included between pairs of <kbd>$</kbd> signs
           (for example: <kbd>$x+y$</kbd>).
         </li>
@@ -464,7 +485,7 @@
       </ul>
       <p>
         Note that <a href="#help_placeholders">placeholders</a> can be included by
-        in text objects by writing <kbd>[]</kbd>, the same as with math entry mode.
+        in text objects by writing <kbd>[]</kbd>, the same as with algebraic entry mode.
       </p>
 
       <h2 id="help_edit_text">
@@ -472,7 +493,7 @@
       </h2>
       <p>
         Expressions and text objects that were created with
-        <a href="#help_math_entry">math entry</a> or <a href="#help_text_entry">text entry</a> modes
+        <a href="#help_algebraic_entry">algebraic entry</a> or <a href="#help_text_entry">text entry</a> modes
         may be brought back into the math or text entry editor for further editing
         with <span class="k">Shift&nbsp;Enter</span>.
         Simple expressions like numbers and variables may also be editable even
@@ -494,39 +515,62 @@
       <p>
         <strong>Stack Operations:</strong>
         These commands manipulate the stack with traditional RPN operations.
-        These can optionally take numeric <em>prefix arguments</em> which specify the number
+        They can optionally take numeric <em>prefix arguments</em> which specify the number
         of stack items to operate on.  Prefix arguments are entered by typing one or more digits
         after the <span class="k">Tab</span> and before one of the following subcommand
         keys.  Also, instead of a digit, <span class="k">*</span> may be used to indicate that the operation
-        should apply to the entire stack.  For example, to reverse the entire stack you can type
+        should apply to the entire stack.  For example, you can reverse the entire stack with
         <span class="k">Tab</span><span class="k">*</span><span class="k">a</span>.
         In the descriptions below, N refers to the prefix argument if given, otherwise the default is used.
       </p>
       <ul class="keybindings">
         <li>
           <span class="k">Enter</span> or <span class="k">Tab</span>
-          <em>(Dup)</em> Duplicate the top N items (default 1).
+          <em>(Dup)</em> Duplicate the top N items (default 1):
+          <code>x\Rightarrow x\enspace x</code>
         </li>
         <li><span class="k">a</span> <em>(Sw<strong>a</strong>p)</em>
-          Reverse the order of the top N items (default 2).
+          Reverse the order of the top N items (default 2):
+          <code>x\enspace y \Rightarrow y\enspace x</code>
         </li>
         <li>
           <span class="k">d</span>
-          <em>(Drop)</em> Remove the top N items (default 1).
+          <em>(Drop)</em> Remove the top N items (default 1):
+          <code>x\enspace y \Rightarrow x</code>.
           <span class="k">Backspace</span> can also be used by itself to drop single items from the stack
           instead of <span class="k">Tab</span><span class="k">d</span>.
         </li>
         <li>
           <span class="k">n</span> <em>(Nip)</em>
-          Delete the Nth item from the top (default 2).
+          Delete the Nth item from the top (default 2):
+          <code>x\enspace y \Rightarrow y</code>.
           <span class="k">Shift&nbsp;Backspace</span> or
           <span class="k">Ctrl&nbsp;Backspace</span> also do this.
         </li>
-        <li><span class="k">o</span> <em>(Over)</em> Put a copy of the Nth item from the top onto the stack (default 2).</li>
-        <li><span class="k">p</span> <em>(Kee<strong>p</strong>)</em> Remove all but the top N items (default 1).</li>
-        <li><span class="k">r</span> <em>(Rotate)</em> Move the Nth item from the top to the stack top (default 3). </li>
-        <li><span class="k">t</span> <em>(Tuck)</em> Copy the stack top into the Nth stack position (default 2).</li>
-        <li><span class="k">u</span> <em>(Unrotate)</em> Move the stack top to the Nth stack position (default 3).</li>
+        <li><span class="k">o</span>
+          <em>(Over)</em> Put a copy of the Nth item from the top onto the stack (default 2):
+          <code>x\enspace y \Rightarrow x\enspace y\enspace x</code>
+        </li>
+        <li>
+          <span class="k">p</span>
+          <em>(Kee<strong>p</strong>)</em> Remove all but the top N items (default 1):
+          <code>\dots x \enspace y \Rightarrow y</code>
+        </li>
+        <li>
+          <span class="k">r</span>
+          <em>(Rotate)</em> Move the Nth item from the top to the stack top (default 3):
+          <code>x\enspace y\enspace z \Rightarrow y\enspace z\enspace x</code>
+        </li>
+        <li>
+          <span class="k">t</span> <em>(Tuck)</em>
+          Copy the stack top into the Nth stack position (default 2):
+          <code>x\enspace y \Rightarrow y\enspace x\enspace y</code>
+        </li>
+        <li>
+          <span class="k">u</span>
+          <em>(Unrotate)</em> Move the stack top to the Nth stack position (default 3):
+          <code>x\enspace y\enspace z \Rightarrow z\enspace x\enspace y</code>
+        </li>
       </ul>
       <p>
         <strong>Document Operations:</strong>
@@ -538,7 +582,7 @@
         will shift the selected item up or down within the document.
       </p>
       <p>
-        Items inserted into the document will be placed directly below the
+        Items inserted into the document will be placed directly <em>below</em> the
         current selection.  There is also a small margin at the top of the document that can be
         selected to insert items at the very top.
       </p>
@@ -820,7 +864,7 @@
         </li>
         <li>
           <span class="k">/</span><span class="k">&#39;</span>
-          Substitute the stack top item for the placeholder in the item above it.
+          Substitute the stack top expression for the placeholder in the second to top item.
           If there is more than one placeholder, only the first one is substituted.
           Example: <code>\sqrt{1 + \htmlClass{placeholder_expr}{\blacksquare}} \enspace x^2 \Rightarrow \sqrt{1+x^2}</code>
         </li>
@@ -844,19 +888,19 @@
             <td><span class="k">8</span> <code>x\to\infty</code></td>
           </tr>
           <tr>
-            <td><span class="k">A</span> <code>\acute x</code> <em>(ácute)</em></td>
-            <td><span class="k">b</span> <code>\bold{x}</code> <em>(bold roman)</em></td>
-            <td><span class="k">c</span> <code>1-x</code> <em>(complement)</em></td>
+            <td><span class="k">A</span> <code>\acute x</code> <em>(<strong>á</strong>cute)</em></td>
+            <td><span class="k">b</span> <code>\bold{x}</code> <em>(<strong>b</strong>old roman)</em></td>
+            <td><span class="k">c</span> <code>1-x</code> <em>(<strong>c</strong>omplement)</em></td>
           </tr>
           <tr>
-            <td><span class="k">d</span> <code>x^\dagger</code> <em>(dual)</em></td>
+            <td><span class="k">d</span> <code>x^\dagger</code> <em>(<strong>d</strong>ual)</em></td>
             <td><span class="k">D</span> <code>x^\ddagger</code></td>
-            <td><span class="k">e</span> <code>\htmlClass{emphasized}{x}</code> <em>(emphasize)</em></td>
+            <td><span class="k">e</span> <code>\htmlClass{emphasized}{x}</code> <em>(<strong>e</strong>mphasize)</em></td>
           </tr>
           <tr>
             <td><span class="k">g</span> <code>\mathring x</code> <em>(rin<strong>g</strong>)</em></td>
-            <td><span class="k">G</span> <code>\grave x</code> <em>(gràve)</em></td>
-            <td><span class="k">h</span> <code>\hat x</code> <em>(hat)</em></td>
+            <td><span class="k">G</span> <code>\grave x</code> <em>(<strong>g</strong>ràve)</em></td>
+            <td><span class="k">h</span> <code>\hat x</code> <em>(<strong>h</strong>at)</em></td>
           </tr>
           <tr>
             <td><span class="k">H</span> <code>\widehat{x\dots}</code> <em>(wide <strong>h</strong>at)</em></td>
@@ -866,25 +910,25 @@
           <tr>
             <td><span class="k">k</span> <code>\mathfrak x</code> <em>(Fra<strong>k</strong>tur)</em></td>
             <td><span class="k">l</span> <code>x_\parallel</code> <em>(para<strong>l</strong>lel)</em></td>
-            <td><span class="k">m</span> <code>\mathtt x</code> <em>(monospace)</em></td>
+            <td><span class="k">m</span> <code>\mathtt x</code> <em>(<strong>m</strong>onospace)</em></td>
           </tr>
           <tr>
-            <td><span class="k">M</span> <code>\mp x</code> <em>(minus-or-plus)</em></td>
+            <td><span class="k">M</span> <code>\mp x</code> <em>(<strong>m</strong>inus/plus)</em></td>
             <td><span class="k">n</span> <code>\bar x</code> <em>(overli<strong>n</strong>e)</em></td>
             <td><span class="k">o</span> <code>\overline{x\dots}</code> <em>(wide <strong>o</strong>verline)</em></td>
           </tr>
           <tr>
-            <td><span class="k">p</span> <code>x_\perp</code> <em>(perpendicular)</em></td>
-            <td><span class="k">P</span> <code>\pm x</code> <em>(plus-or-minus)</em></td>
+            <td><span class="k">p</span> <code>x_\perp</code> <em>(<strong>p</strong>erpendicular)</em></td>
+            <td><span class="k">P</span> <code>\pm x</code> <em>(<strong>p</strong>lus/minus)</em></td>
             <td><span class="k">q</span> <code>= x</code> <em>(e<strong>q</strong>uals)</em></td>
           </tr>
           <tr>
-            <td><span class="k">r</span> <code>\mathrm x</code> <em>(roman)</em></td>
-            <td><span class="k">s</span> <code>\mathsf x</code> <em>(sans-serif)</em></td>
+            <td><span class="k">r</span> <code>\mathrm x</code> <em>(<strong>r</strong>oman)</em></td>
+            <td><span class="k">s</span> <code>\mathsf x</code> <em>(<strong>s</strong>ans-serif)</em></td>
             <td><span class="k">S</span> <code>\mathsfit x</code> <em>(italic <strong>s</strong>ans)</em></td>
           </tr>
           <tr>
-            <td><span class="k">t</span> <code>\to x</code> <em>(therefore)</em></td>
+            <td><span class="k">t</span> <code>\to x</code> <em>(<strong>t</strong>herefore)</em></td>
             <td><span class="k">T</span> <code>\longrightarrow x</code></td>
             <td><span class="k">u</span> <code>\breve x</code></td>
           </tr>
@@ -961,109 +1005,114 @@
       <table class="keybindings"><tbody>
           <tr>
             <td><span class="k">a</span> <em>apply</em> (see below)</td>
-            <td><span class="k">b</span> <code>x\bullet y</code></td>
-            <td><span class="k">c</span> <code>x\cap y</code></td>
+            <td><span class="k">b</span> <code>x\bullet y</code> <em>(<strong>b</strong>ullet)</em></td>
+            <td><span class="k">c</span> <code>x\cap y</code> <em>(<strong>c</strong>ap)</em></td>
           </tr>
           <tr>
             <td><span class="k">C</span> <code>x\circledcirc y</code></td>
             <td><span class="k">d</span> <code>x^\dagger y</code></td>
-            <td><span class="k">D</span> <code>x\oplus y</code> <em>(direct&nbsp;sum)</em></td>
+            <td><span class="k">D</span> <code>x\oplus y</code> <em>(<strong>d</strong>irect&nbsp;sum)</em></td>
           </tr>
           <tr>
             <td><span class="k">e</span> <code>x,\dots,y</code></td>
-            <td><span class="k">f</span> <code>x\quad\mathrm{if}\quad y</code></td>
+            <td><span class="k">f</span> <code>x\quad\mathrm{i\bold{f}}\quad y</code></td>
             <td><span class="k">F</span> <code>x\quad\mathrm{iff}\quad y</code></td>
           </tr>
           <tr>
             <td><span class="k">g</span> <code>x\gets y</code> <em>(<strong>g</strong>ets)</em></td>
-            <td><span class="k">G</span> <code>x\Leftarrow y</code></td>
+            <td><span class="k">G</span> <code>x\longleftarrow y</code></td>
+            <td><span class="k">h</span> <code>x\Leftarrow y</code> <em>(<strong>h</strong>as)</em></td>
+          </tr>
+          <tr>
+            <td><span class="k">H</span> <code>x\Longleftarrow y</code></td>
             <td>
               <span class="k">i</span>
               <code>\left\langle x\,\middle\vert\,y\right\rangle</code>
               <em>(<strong>i</strong>nner)</em>
             </td>
+            <td><span class="k">j</span> <code>x\Join y</code> <em>(<strong>j</strong>oin)</em></td>
           </tr>
           <tr>
-            <td><span class="k">j</span> <code>x\Join y</code> <em>(<strong>j</strong>oin)</em></td>
             <td>
               <span class="k">k</span> or <span class="k">|</span>
               <code>\left.x\,\middle\vert\,y\right.</code>
             </td>
-            <td><span class="k">l</span> <code>x\parallel y</code></td>
+            <td><span class="k">l</span> <code>x\parallel y</code> <em>(para<strong>l</strong>lel)</em></td>
+            <td><span class="k">m</span> <code>x\enspace\mathrm{mod}\enspace y</code></td>
           </tr>
           <tr>
-            <td><span class="k">m</span> <code>x\enspace\mathrm{mod}\enspace y</code></td>
             <td><span class="k">M</span> <code>x\mp y</code></td>
             <td><span class="k">n</span> <code>x\quad\mathrm{whe\mathbf{n}}\quad y</code></td>
-          </tr>
-          <tr>
             <td><span class="k">o</span> <code>x\circ y</code> <em>(<strong>o</strong>f)</em></td>
-            <td><span class="k">O</span> <code>x\odot y</code></td>
-            <td><span class="k">p</span> <code>x\perp y</code></td>
           </tr>
           <tr>
+            <td><span class="k">O</span> <code>x\odot y</code></td>
+            <td><span class="k">p</span> <code>x\perp y</code> <em>(<strong>p</strong>erpendicular)</em></td>
             <td><span class="k">P</span> <code>x\pm y</code></td>
+          </tr>
+          <tr>
             <td><span class="k">q</span> <code>x\quad\mathrm{and}\quad y</code></td>
             <td><span class="k">Q</span> <code>x\quad\mathrm{or}\quad y</code></td>
+            <td><span class="k">r</span> <code>x\quad\mathrm{fo\mathbf{r}}\quad y</code></td>
           </tr>
           <tr>
-            <td><span class="k">r</span> <code>x\quad\mathrm{fo\mathbf{r}}\quad y</code></td>
             <td>
               <span class="k">s</span> or
               <span class="k">&nbsp;</span>
               <code>x\,y</code>
             </td>
             <td><span class="k">S</span> <code>x\circledast y</code></td>
-          </tr>
-          <tr>
             <td><span class="k">t</span> <code>x\to y</code></td>
-            <td><span class="k">T</span> <code>x\longrightarrow y</code></td>
-            <td><span class="k">u</span> <code>x\cup y</code></td>
           </tr>
           <tr>
+            <td><span class="k">T</span> <code>x\longrightarrow y</code></td>
+            <td><span class="k">u</span> <code>x\cup y</code> <em>(c<strong>u</strong>p)</em></td>
             <td><span class="k">v</span> <code>x\vee y</code></td>
+          </tr>
+          <tr>
             <td><span class="k">V</span> <code>x\veebar y</code></td>
             <td><span class="k">w</span> <code>x\wedge y</code> <em>(<strong>w</strong>edge)</em></td>
+            <td><span class="k">W</span> <code>x\barwedge y</code></td>
           </tr>
           <tr>
-            <td><span class="k">W</span> <code>x\barwedge y</code></td>
             <td><span class="k">x</span> <code>x\times y</code></td>
             <td><span class="k">X</span> <code>x\otimes y</code></td>
+            <td><span class="k">=</span> <code>x\Rightarrow y</code></td>
           </tr>
           <tr>
-            <td><span class="k">=</span> <code>x\Rightarrow y</code></td>
             <td><span class="k">+</span> <code>x\Longrightarrow y</code></td>
             <td><span class="k">-</span> <code>x\ominus y</code></td>
+            <td><span class="k">.</span> <code>x\cdot y</code></td>
           </tr>
           <tr>
-            <td><span class="k">.</span> <code>x\cdot y</code></td>
             <td><span class="k">,</span> <code>x,y</code></td>
             <td><span class="k">&gt;</span> <code>x\cdots y</code></td>
+            <td><span class="k">*</span> <code>x*y</code></td>
           </tr>
           <tr>
-            <td><span class="k">*</span> <code>x*y</code></td>
             <td><span class="k">^</span> <code>x\star y</code>
             <td><span class="k">:</span> <code>x\colon y</code> (see below)</td>
+            <td><span class="k">;</span> <code>x;y</code></td>
           </tr>
           <tr>
-            <td><span class="k">;</span> <code>x;y</code></td>
             <td><span class="k">`</span> <code>x^\mathrm{T} y</code></td>
             <td><span class="k">~</span> <code>xy^\mathrm{T}</code></td>
+            <td><span class="k">/</span> <code>x/y</code></td>
           </tr>
           <tr>
-            <td><span class="k">/</span> <code>x/y</code></td>
             <td><span class="k">\</span> <code>x\backslash y</code></td>
             <td><span class="k">%</span> <code>x\div y</code></td>
+            <td><span class="k">Tab</span> <code>x\quad y</code></td>
           </tr>
           <tr>
-            <td><span class="k">Tab</span> <code>x\quad y</code></td>
             <td><span class="k">_</span> <code>x\_y</code></td>
             <td><span class="k">(</span> <code>\left(x,y\right)</code></td>
+            <td><span class="k">[</span> <code>\left[x,y\right]</code></td>
           </tr>
           <tr>
-            <td><span class="k">[</span> <code>\left[x,y\right]</code></td>
             <td><span class="k">&lt;</span> <code>\left\langle x,y\right\rangle</code></td>
             <td><span class="k">{</span> <code>\left\{x,y\right\}</code></td>
+            <td></td>
           </tr>
           <tr>
             <td colspan="3">
@@ -1119,7 +1168,7 @@
       </h2>
       <p>
         Similar to <span class="k">,</span>, these commands combine two expressions
-        into an "equation" by placing a relational operator (or arrow) between them.
+        into an "equation" by placing a relational operator between them.
       </p>
 
       <p><strong>Equality-like relations:</strong></p>
@@ -1129,7 +1178,7 @@
             <td><span class="k">c</span> <code>x\cong y</code> <em>(<strong>c</strong>ongruent)</em></td>
           </tr>
           <tr>
-            <td><span class="k">e</span> <code>x\leftrightarrow y</code></td>
+            <td><span class="k">e</span> <code>x\leftrightarrow y</code> <em>(<strong>e</strong>quivalent)</em></td>
             <td><span class="k">E</span> <code>x\longleftrightarrow y</code></td>
           </tr>
           <tr>
@@ -1139,14 +1188,6 @@
           <tr>
             <td><span class="k">i</span> <code>x\in y</code> <em>(<strong>i</strong>n)</em></td>
             <td><span class="k">I</span> <code>x\notin y</code></td>
-          </tr>
-          <tr>
-            <td><span class="k">j</span> <code>x\leftarrow y</code></td>
-            <td><span class="k">J</span> <code>x\longleftarrow y</code></td>
-          </tr>
-          <tr>
-            <td><span class="k">k</span> <code>x\Leftarrow y</code></td>
-            <td><span class="k">K</span> <code>x\Longleftarrow y</code></td>
           </tr>
           <tr>
             <td><span class="k">m</span> <code>x\mapsto y</code> <em>(<strong>m</strong>aps to)</em></td>
@@ -1163,14 +1204,6 @@
           <tr>
             <td><span class="k">q</span> or <span class="k">=</span> <code>x = y</code></td>
             <td><span class="k">Q</span> <code>x\equiv y</code> <em>(e<strong>q</strong>uivalent)</em></td>
-          </tr>
-          <tr>
-            <td><span class="k">t</span> <code>x\to y</code> <em>(<strong>t</strong>o)</em></td>
-            <td><span class="k">T</span> <code>x\longrightarrow y</code></td>
-          </tr>
-          <tr>
-            <td><span class="k">v</span> <code>x\Rightarrow y</code></td>
-            <td><span class="k">V</span> or <span class="k">+</span> <code>x\Longrightarrow y</code></td>
           </tr>
           <tr>
             <td><span class="k">;</span> <code>x\coloncolon y</code></td>
@@ -1314,43 +1347,39 @@
             </td>
             <td></td>
           </tr>
-      </tbody></table>
-
-      <p><strong>Common Functions:</strong></p>
-      <table class="keybindings"><tbody>
           <tr>
-            <td><span class="k">q</span> <code>\sqrt{x}</code> <em>(s<strong>q</strong>uare root)</em></td>
-            <td><span class="k">Q</span> <code>\sqrt[3]{x}</code></td>
+            <td><span class="k">q</span> <code>x \Rightarrow \sqrt{x}</code> <em>(s<strong>q</strong>uare root)</em></td>
+            <td><span class="k">Q</span> <code>x \Rightarrow \sqrt[3]{x}</code></td>
           </tr>
           <tr>
-            <td><span class="k">e</span> <code>\mathrm{e}^x</code></td>
-            <td><span class="k">E</span> <code>\exp x</code></td>
+            <td><span class="k">e</span> <code>x \Rightarrow \mathrm{e}^x</code></td>
+            <td><span class="k">E</span> <code>x \Rightarrow \exp x</code></td>
           </tr>
           <tr>
-            <td><span class="k">n</span> <code>\ln{x}</code></td>
-            <td><span class="k">N</span> <code>\log{x}</code></td>
+            <td><span class="k">j</span> <code>x \Rightarrow \mathrm{e}^{ix}</code></td>
+            <td><span class="k">J</span> <code>x \Rightarrow \mathrm{e}^{-ix}</code></td>
           </tr>
           <tr>
-            <td><span class="k">2</span><span class="k">n</span> <code>\lg{x}</code></td>
-            <td><span class="k">2</span><span class="k">N</span> <code>\log_2{x}</code></td>
+            <td><span class="k">n</span> <code>x \Rightarrow \ln{x}</code></td>
+            <td><span class="k">N</span> <code>x \Rightarrow \log{x}</code></td>
           </tr>
           <tr>
-            <td><span class="k">m</span> <code>\operatorname{Im} x</code></td>
-            <td><span class="k">M</span> <code>\operatorname{Re} x</code></td>
+            <td><span class="k">2</span><span class="k">n</span> <code>x \Rightarrow \lg{x}</code></td>
+            <td><span class="k">2</span><span class="k">N</span> <code>x \Rightarrow \log_2{x}</code></td>
           </tr>
       </tbody></table>
 
       <p><strong>Trigonometric Functions:</strong></p>
       <ul class="keybindings">
         <li>
-          <span class="k">s</span> <code>\sin x</code>&nbsp;
-          <span class="k">c</span> <code>\cos x</code>&nbsp;
-          <span class="k">t</span> <code>\tan x</code>&nbsp;
+          <span class="k">s</span> <code>x \Rightarrow \sin x</code>&nbsp;
+          <span class="k">c</span> <code>x \Rightarrow \cos x</code>&nbsp;
+          <span class="k">t</span> <code>x \Rightarrow \tan x</code>&nbsp;
         </li>
         <li>
-          <span class="k">S</span> <code>\sec x</code>&nbsp;
-          <span class="k">C</span> <code>\csc x</code>&nbsp;
-          <span class="k">T</span> <code>\cot x</code>&nbsp;
+          <span class="k">S</span> <code>x \Rightarrow \sec x</code>&nbsp;
+          <span class="k">C</span> <code>x \Rightarrow \csc x</code>&nbsp;
+          <span class="k">T</span> <code>x \Rightarrow \cot x</code>&nbsp;
         </li>
         <li><span class="k">-</span> <em>inverse</em> mode (see below)</li>
         <li><span class="k">h</span> <em>hyperbolic</em> mode</li>
@@ -1386,7 +1415,6 @@
         <li><span class="k">r</span> <code>f\enspace x\enspace y \Rightarrow f(x,y)</code></li>
         <li><span class="k">R</span> <code>f\enspace x\enspace y\enspace z \Rightarrow f(x,y,z)</code></li>
         <li><span class="k">k</span> <code>f\enspace x\enspace y \Rightarrow f(x\,|\,y)</code> <em>(&quot;<strong>k</strong>onditional&quot;)</em></li>
-        <li><span class="k">K</span> <code>f\enspace x\enspace y\enspace z \Rightarrow f(x,y\,|\,z)</code></li>
         <li><span class="k">[</span> <code>f\enspace x \Rightarrow f[x]</code></li>
         <li><span class="k">]</span> <code>f\enspace x \Rightarrow f\{x\}</code></li>
         <li><span class="k">0</span> <code>f\enspace x \Rightarrow f(0)</code></li>
@@ -1416,23 +1444,52 @@
         <li><span class="k">Ctrl&nbsp;g</span> <code>x\Rightarrow g(x)</code></li>
       </ul>
 
-      <p><strong>Vertical Stacking:</strong></p>
+      <p><strong>Special Notation:</strong></p>
       <ul class="keybindings">
+        <li>
+          <span class="k">^</span> <code>x\enspace y \Rightarrow x\cdot{10}^y</code>
+          &nbsp;&nbsp;Scientific notation, for example:
+          <code>1.23\cdot{10}^{-4}</code>
+        </li>
+        <li>
+          <span class="k">|</span> <code>x\enspace y \Rightarrow \left.x\right\vert_{y}</code>
+          &nbsp;&nbsp;&quot;Where&quot; notation, for example:
+          <code>\left.\frac{1}{\sqrt{1-x^2}}\right\vert_{x=1/2}</code>
+        </li>
+        <li>
+          <span class="k">!</span>
+          &quot;Negate&quot; a relational operator by putting a slash through it.
+          If already negated, the slash is removed instead
+          (<code>\subseteq \,\Leftrightarrow\, \not\subseteq</code>).
+          For infix expressions, the operator most recently used to create the expression
+          is the one negated.
+          Example: <code>x&le;y \Leftrightarrow x\nleq y</code>
+        </li>
         <li>
           <span class="k">{</span> <code>x\enspace y \Rightarrow \overbrace{x}^y</code>
           &nbsp;&nbsp;
           <span class="k">}</span> <code>x\enspace y \Rightarrow \underbrace{x}_y</code>
         </li>
         <li>
-          <span class="k">O</span> <code>x\enspace y \Rightarrow \overset{y}{x}</code>
-          &nbsp;&nbsp;
-          <span class="k">U</span> <code>x\enspace y \Rightarrow \underset{y}{x}</code>
+          <span class="k">O</span> or <span class="k">&uarr;</span>
+          <code>x\enspace y \Rightarrow \overset{y}{x}</code>
+          <em>(<strong>o</strong>verset)</em>
         </li>
-        <!-- <li>
-          <span class="k">J</span> <code>x\enspace y \Rightarrow \displaystyle{x\atop y}\enspace</code>
-          (<strong>j</strong>oin vertically)
-        </li> -->
+        <li>
+          <span class="k">U</span> or <span class="k">&darr;</span>
+          <code>x\enspace y \Rightarrow \underset{y}{x}</code>
+          <em>(<strong>u</strong>nderset)</em>
+        </li>
       </ul>
+      <p>
+        <strong>NOTE:</strong> <span class="k">O</span> and <span class="k">U</span> applied
+        to an infix expression will place the other expression above or below the most recently
+        applied infix operator, instead of over the whole expression.  This can be used to
+        place things above or below arrows:
+        <code>x\overset{f}{\longmapsto}f(x)</code>
+        or to decorate operators:
+        <code>x\overset{!}{=}y</code>.
+      </p>
 
       <p><strong>Probability and Statistics:</strong></p>
       <table class="keybindings"><tbody>
@@ -1520,27 +1577,8 @@
           expression.  For fractions, the numerator or denominator is extracted.
         </li>
         <li>
-          <span class="k">|</span> <code>x\enspace y \Rightarrow \left.x\right\vert_{y}</code>
-          &nbsp;&nbsp;&quot;Where&quot; notation, for example:
-          <code>\left.\frac{1}{\sqrt{1-x^2}}\right\vert_{x=1/2}</code>
-        </li>
-        <li>
-          <span class="k">^</span> <code>x\enspace y \Rightarrow x\cdot{10}^y</code>
-          &nbsp;&nbsp;Scientific notation, for example:
-          <code>1.23\cdot{10}^{-4}</code>
-        </li>
-        <li>
           <span class="k">Enter</span> <code>x\enspace y\enspace z \Rightarrow x_y^z</code>
           (shortcut for adding a subscript and superscript at once)
-        </li>
-        <li>
-          <span class="k">!</span>
-          &quot;Negate&quot; a relational operator by putting a slash through it.
-          If already negated, the slash is removed instead
-          (<code>\subseteq \,\Leftrightarrow\, \not\subseteq</code>).
-          For infix expressions, the operator most recently used to create the expression
-          is the one negated.
-          Example: <code>x&le;y \Leftrightarrow x\nleq y</code>
         </li>
         <li>
           <span class="k">&#39;</span>
@@ -1554,19 +1592,19 @@
           with a replacement <code>z</code>.
           Example: <code>\sqrt{x^2+1}\enspace x\enspace (t-1) \Rightarrow \sqrt{(t-1)^2+1}</code>
         </li>
+      </ul>
+
+      <p><strong>Other Operations:</strong></p>
+      <ul class="keybindings">
         <li>
-          <span class="k">&quot;</span>
+          <span class="k">&quot;</span> <em>Make Header:</em>
           Turn the stack top into a <em>section header</em> text object, with a larger font and an underline.
           Math expressions will be automatically converted into text objects containing the expression.
           Applying this command a second time will remove the section header property.
         </li>
-      </ul>
-
-      <p><strong>Equation Splitting:</strong></p>
-      <ul class="keybindings">
         <li>
-          <span class="k">,</span>
-          Split a long equation across multiple lines.  The stack top must be an expression
+          <span class="k">,</span> <em>Split Equation:</em>
+          Split a long equation across multiple lines.  The stack top should be an expression
           just joined with an <a href="#help_infix">infix</a> or <a href="#help_relational">relational</a> operator.
           This command inserts a line break after the operator.  A second application of this command to the
           same expression will change it to break before the operator instead, and a third will put it back to not
@@ -1574,24 +1612,28 @@
           to the expression.  Line breaks only affect the "top level" terms in an expression; expressions will not
           be broken inside of delimiters, etc.
         </li>
-      </ul>
-
-      <p><strong>Tags:</strong></p>
-      <ul class="keybindings">
         <li>
-          <span class="k">;</span>
+          <span class="k">;</span> <em>Add Tag:</em>
           Prompt for a text string and attach it as a &quot;tag&quot; to the expression on the stack top.
           Tags can be used as equation numbers or labels and will be displayed to the right of the tagged item.
           Note that any further operations on a tagged item will remove the tag, so tags are generally added
           just before moving an item into the document.
-        </li>
-        <li>
           <strong>NOTE:</strong>
           Using <span class="k">Shift&nbsp;Enter</span> will automatically enclose the tag string
           in parentheses, useful for equation numbers like <kbd>(1)</kbd>.
         </li>
+        <li>
+          <span class="k">:</span> <em>Add Label:</em>
+          Prompt for a text string and place it in front of the expression on the stack top
+          as a Roman-font textual label along with a colon.
+          Example: <code>\sqrt{x^2+y^2} \Rightarrow \text{Length: }\sqrt{x^2+y^2}</code>.
+          Using <span class="k">Shift&nbsp;Enter</span> will make the label bold.
+          <strong>NOTE:</strong> Unlike the <span class="k">;</span> <em>add tag</em> command
+          above, the label here becomes part of the expression and will not be removed by
+          further operations.
+        </li>
       </ul>
-
+      
       <p>
         <strong>Subprefix Modes:</strong>
         These commands enter dedicated modes for other types of operations.
@@ -1626,52 +1668,45 @@
       </p>
       <table class="keybindings"><tbody>
           <tr>
-            <td><span class="k">x</span> <code>x \Rightarrow \displaystyle{\frac{d}{dx}}</code></td>
-            <td><span class="k">X</span> <code>x \Rightarrow \displaystyle{\frac{d^2}{dx^2}}</code></td>
+            <td>
+              <span class="k">x</span>
+              <code>x \Rightarrow \displaystyle{\frac{d}{dx}}</code>
+            </td>
+            <td>
+              <span class="k">2</span><span class="k">x</span>
+              <code>x \Rightarrow \displaystyle{\frac{d^2}{dx^2}}</code>
+            </td>
           </tr>
           <tr>
-            <td><span class="k">y</span> <code>y\enspace x \Rightarrow \displaystyle{\frac{dy}{dx}}</code></td>
-            <td><span class="k">Y</span> <code>y\enspace x \Rightarrow \displaystyle{\frac{d^2 y}{dx^2}}</code></td>
-          </tr>
-          <tr>
-            <td><span class="k">j</span> <code>y\enspace x \Rightarrow \displaystyle{\frac{\partial y}{\partial x}}</code></td>
-            <td><span class="k">J</span> <code>y\enspace x \Rightarrow \displaystyle{\frac{\partial^2 y}{\partial x^2}}</code></td>
-          </tr>
-          <tr>
-            <td><span class="k">q</span> <code>x \Rightarrow \displaystyle{\frac{\partial}{\partial x}}</code></td>
-            <td><span class="k">Q</span> <code>x \Rightarrow \displaystyle{\frac{\partial^2}{\partial x^2}}</code></td>
-          </tr>
-          <tr>
-            <td><span class="k">m</span> <code>x\enspace y \Rightarrow \displaystyle{\frac{\partial^2}{\partial x\,\partial y}}</code> (<strong>m</strong>ixed)</td>
-            <td><span class="k">M</span> <code>f\enspace x\enspace y \Rightarrow \displaystyle{\frac{\partial^2 f}{\partial x\,\partial y}}</code></td>
-          </tr>
-          <tr>
-            <td><span class="k">p</span> <code>x \Rightarrow \partial x</code> (<strong>p</strong>artial)</td>
-            <td><span class="k">P</span> <code>x\enspace y \Rightarrow \partial_y x</code></td>
-          </tr>
-          <tr>
-            <td><span class="k">g</span> <code>x \Rightarrow \nabla x</code></td>
-            <td><span class="k">G</span> <code>x\enspace y \Rightarrow \nabla_y x</code></td>
-          </tr>
-          <tr>
-            <td><span class="k">.</span> <code>x \Rightarrow \nabla\cdot x</code></td>
-            <td><span class="k">&gt;</span> <code>x \Rightarrow x\cdot\nabla</code></td>
-          </tr>
-          <tr>
-            <td><span class="k">c</span> <code>x \Rightarrow \nabla\times x</code></td>
-            <td><span class="k">C</span> <code>x \Rightarrow x\times\nabla</code></td>
-          </tr>
-          <tr>
-            <td><span class="k">l</span> <code>x \Rightarrow \nabla^2 x</code> (<strong>L</strong>aplacian)</td>
-            <td><span class="k">n</span> <code>x \Rightarrow \Delta x</code> (i<strong>n</strong>crement)</td>
+            <td>
+              <span class="k">y</span>
+              <code>y\enspace x \Rightarrow \displaystyle{\frac{dy}{dx}}</code>
+            </td>
+            <td>
+              <span class="k">2</span><span class="k">y</span>
+              <code>y\enspace x \Rightarrow \displaystyle{\frac{d^2 y}{dx^2}}</code>
+            </td>
           </tr>
           <tr>
             <td><span class="k">d</span> <code>x \Rightarrow dx</code></td>
-            <td><span class="k">2</span> <code>x \Rightarrow d^2 x</code></td>
+            <td><span class="k">2</span><span class="k">d</span> <code>x \Rightarrow d^2 x</code></td>
           </tr>
           <tr>
-            <td><span class="k">3</span> <code>x \Rightarrow d^3 x</code></td>
-            <td><span class="k">4</span> <code>x \Rightarrow d^4 x</code></td>
+            <td>
+              <span class="k">t</span> <code>x \Rightarrow Dx</code>
+              (<strong>t</strong>otal)
+            </td>
+            <td><span class="k">2</span><span class="k">t</span> <code>x \Rightarrow D^2 x</code></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="k">T</span>
+              <code>f\enspace x \Rightarrow D_x f</code>
+            </td>
+            <td>
+              <span class="k">2</span><span class="k">T</span>
+              <code>f\enspace x \Rightarrow D_x^2 f</code>
+            </td>
           </tr>
           <tr>
             <td>
@@ -1679,7 +1714,80 @@
               <code>x\enspace y \Rightarrow dx \wedge dy</code>
               (<strong>f</strong>orm)
             </td>
-            <td><span class="k">F</span> <code>x\enspace y\enspace z \Rightarrow dx \wedge dy \wedge dz</code></td>
+            <td>
+              <span class="k">3</span><span class="k">f</span>
+              <code>x\enspace y\enspace z \Rightarrow dx \wedge dy \wedge dz</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="k">p</span>
+              <code>x \Rightarrow \displaystyle{\frac{\partial}{\partial x}}</code>
+              (<strong>p</strong>artial)
+            </td>
+            <td>
+              <span class="k">2</span><span class="k">p</span>
+              <code>x \Rightarrow \displaystyle{\frac{\partial^2}{\partial x^2}}</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="k">q</span>
+              <code>y\enspace x \Rightarrow \displaystyle{\frac{\partial y}{\partial x}}</code>
+            </td>
+            <td>
+              <span class="k">2</span><span class="k">q</span>
+              <code>y\enspace x \Rightarrow \displaystyle{\frac{\partial^2 y}{\partial x^2}}</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="k">m</span>
+              <code>x\enspace y \Rightarrow \displaystyle{\frac{\partial^2}{\partial x\,\partial y}}</code>
+              (<strong>m</strong>ixed)
+            </td>
+            <td>
+              <span class="k">M</span>
+              <code>f\enspace x\enspace y \Rightarrow \displaystyle{\frac{\partial^2 f}{\partial x\,\partial y}}</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="k">j</span>
+              <code>x \Rightarrow \partial x</code>
+            </td>
+            <td>
+              <span class="k">J</span>
+              <code>f\enspace x \Rightarrow \partial_x f</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="k">g</span>
+              <code>x \Rightarrow \nabla x</code> (<strong>g</strong>radient)
+            </td>
+            <td>
+              <span class="k">G</span>
+              <code>f\enspace x \Rightarrow \nabla_x f</code>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="k">.</span> <code>x \Rightarrow \nabla\cdot x</code> (divergence)</td>
+            <td><span class="k">&gt;</span> <code>x \Rightarrow x\cdot\nabla</code></td>
+          </tr>
+          <tr>
+            <td><span class="k">c</span> <code>x \Rightarrow \nabla\times x</code> (<strong>c</strong>url)</td>
+            <td><span class="k">C</span> <code>x \Rightarrow x\times\nabla</code></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="k">l</span>
+              <code>x \Rightarrow \nabla^2 x</code> (<strong>L</strong>aplacian)
+            </td>
+            <td>
+              <span class="k">n</span>
+              <code>x \Rightarrow \Delta x</code> (i<strong>n</strong>crement)
+            </td>
           </tr>
           <tr>
             <td>
@@ -1693,11 +1801,24 @@
           </tr>
       </tbody></table>
       <p>
-        <strong>Differential Forms:</strong>
-        The <span class="k">d</span> <span class="k">2</span> <span class="k">3</span>
-        <span class="k">4</span> <span class="k">f</span> <span class="k">F</span>
-        commands for building differential forms will pull out minus signs as needed, as in:
-        <code>-y\enspace x \Rightarrow -dy \wedge dx</code>.
+        <strong>Derivative Order:</strong>
+        Commands like <span class="k">/</span><span class="k">d</span><span class="k">x</span>
+        can take a prefix argument to specify the <em>order</em> of the derivative or
+        differential.  For example
+        <span class="k">/</span><span class="k">d</span><span class="k">5</span><span class="k">x</span>:
+        <code>x \Rightarrow \displaystyle{\frac{d^5}{dx^5}}</code>.
+        This also applies to the <span class="k">f</span> differential form
+        building command to indicate the number of items in the form.
+        If <span class="k">*</span> is used as the prefix argument, the order will
+        be instead taken from the stack top, as in:
+        <span class="k">/</span><span class="k">d</span><span class="k">*</span><span class="k">y</span>
+        <code>f\enspace x\enspace (n) \Rightarrow
+          \displaystyle{\frac{d^{(n)} f}{dx^{(n)}}}</code>.
+        <strong>NOTE:</strong> the <span class="k">m</span> and <span class="k">M</span>
+        commands for mixed derivatives are currently limited to order 2 and ignore the prefix argument.
+      </p>
+      <p>
+        <strong>Differential Spacing:</strong>
         Differential forms concatenated with other expressions automatically receive some
         extra spacing to match traditional math notation:
         <code>\int x^2\,dx</code>, <code>\int dx\,x^2</code>,
@@ -1713,11 +1834,6 @@
         commands can be used to immediately create a differential
         and concatenate it to an existing integral expression, for example:
         <code>x \Rightarrow \int x^2\,dx</code>.
-      </p>
-      <p>
-        <strong>NOTE:</strong> Higher-order differential forms can be created by
-        joining with <span class="k">,</span><span class="k">w</span> (wedge):
-        <code>dx\wedge dy\wedge dz,\, dw \Rightarrow dx\wedge dy\wedge dz\wedge dw</code>
       </p>
       <p>
         <strong>Alternative Notation:</strong>
@@ -1737,9 +1853,9 @@
         The partial derivative commands from
         <span class="k">/</span><span class="k">d</span> are available, the only
         difference being <code>\partial</code> becomes <code>\delta</code>.
-        Example: <span class="k">/</span><span class="k">d</span><span class="k">j</span>
+        Example: <span class="k">/</span><span class="k">d</span><span class="k">q</span>
         <code>\to \frac{\partial f}{\partial x}</code> but
-        <span class="k">/</span><span class="k">v</span><span class="k">j</span>
+        <span class="k">/</span><span class="k">v</span><span class="k">q</span>
         <code>\to \frac{\delta f}{\delta x}</code>.
       </p>
       <p>
@@ -1863,50 +1979,55 @@
           </tr>
           <tr>
             <td><span class="k">E</span> <code>\operatorname{erfc}{(x)}</code></td>
+            <td><span class="k">f</span> <code>\inf x</code></td>
+            <td><span class="k">F</span> <code>\liminf x</code></td>
+          </tr>
+          <tr>
             <td><span class="k">g</span> <code>\gcd{(x,y)}</code></td>
             <td><span class="k">G</span> <code>\deg x</code></td>
-          </tr>
-          <tr>
             <td><span class="k">h</span> <code>\hom x</code></td>
-            <td><span class="k">i</span> <code>\inf x</code></td>
-            <td><span class="k">I</span> <code>\liminf x</code></td>
           </tr>
           <tr>
+            <td><span class="k">i</span> <code>\operatorname{Im} x</code></td>
             <td><span class="k">k</span> <code>\ker x</code></td>
             <td><span class="k">l</span> <code>\lim x</code></td>
-            <td><span class="k">m</span> <code>\min x</code></td>
           </tr>
           <tr>
+            <td><span class="k">m</span> <code>\min x</code></td>
             <td><span class="k">M</span> <code>\argmin x</code></td>
             <td>
               <span class="k">n</span> <code>\operatorname{sgn}{(x)}</code>
               <em>(sig<strong>n</strong>)</em>
             </td>
-            <td><span class="k">p</span> <code>\Pr x</code></td>
           </tr>
           <tr>
+            <td><span class="k">p</span> <code>\Pr x</code></td>
             <td><span class="k">P</span> <code>\Pr{(x,y)}</code></td>
+            <td><span class="k">r</span> <code>\operatorname{Re} x</code></td>
+          </tr>
+          <tr>
             <td><span class="k">s</span> <code>\sup x</code></td>
             <td><span class="k">S</span> <code>\limsup x</code></td>
-          </tr>
-          <tr>
             <td>
               <span class="k">t</span> <code>\operatorname{Tr} x</code>
               <em>(trace)</em>
             </td>
-            <td><span class="k">v</span> <code>\mathrm{Var}[x]</code></td>
-            <td><span class="k">V</span> <code>\mathrm{Var}[x,y]</code></td>
           </tr>
           <tr>
+            <td><span class="k">v</span> <code>\mathrm{Var}[x]</code></td>
+            <td><span class="k">V</span> <code>\mathrm{Var}[x,y]</code></td>
             <td><span class="k">x</span> <code>\max x</code></td>
+          </tr>
+          <tr>
             <td><span class="k">X</span> <code>\argmax x</code></td>
+            <td></td>
             <td></td>
           </tr>
       </tbody></table>
 
       <p>
         <strong>NOTE:</strong> Arbitrarily-named operators can be created with
-        <a href="#help_math_entry">math entry</a> mode by finishing the entry with
+        <a href="#help_algebraic_entry">algebraic entry</a> mode by finishing the entry with
         <span class="k">Tab</span>.
       </p>
 
@@ -2108,7 +2229,7 @@
           </tr>
       </tbody></table>
       <p>
-        A column vector can be entered by first building a row vector, then transposing
+        A column vector can be created by first building a row vector, then transposing
         with <span class="k">|</span><span class="k">T</span>.
       </p>
       <p>
@@ -2187,6 +2308,16 @@
           Stack N matrices <strong>h</strong>orizontally (default 2).
           All must have the same number of rows.
         </li>
+        <li>
+          <span class="k">w</span>
+          S<strong>w</strong>ap two rows in a matrix or other arrayed structure.
+          The first row number to be swapped is given as a prefix argument (defaulting to 1),
+          then the second row number is entered after the <span class="k">w</span>.
+          For example, <span class="k">|</span><span class="k">2</span><span class="k">w</span><span class="k">3</span>
+          swaps the second and third rows.  <span class="k">*</span> can be used to indicate the last row in the array.
+          <strong>NOTE:</strong> The swap happens right away when the second row digit is entered,
+          so only rows 1 through 9 can be specified.
+        </li>
       </ul>
 
       <p>
@@ -2246,7 +2377,7 @@
           <span class="k">f</span> and <span class="k">F</span>
           Same as <span class="k">c</span> and <span class="k">C</span>,
           but prepend the word "i<strong>f</strong>" to the right-hand side of expressions joined with a colon.
-          If there is no colon, the right-hand side becomes the word "otherwise" instead.
+          If there is no colon, the right-hand side of the last case (only) becomes the word &quot;otherwise&quot;.
           For example:
           <br>
           <code>
@@ -2451,10 +2582,6 @@
       <h2 id="help_sympy">
         <span class="k">#</span> Symbolic Algebra and Calculus
       </h2>
-      <p style="color: #600; font-style: italic; font-size: 120%;">
-        <strong>NOTE:</strong> These commands are under active developoment
-        and not fully ready for use.
-      </p>
       <p>
         These commands perform symbolic algebra and calculus operations on expressions
         using the Python <a href="https://www.sympy.org/">SymPy</a> library, powered by
@@ -2481,18 +2608,16 @@
           will be signaled.
         </li>
         <li style="margin-top: 0.5em;">
-          Conversely, the output from SymPy must be translated into math
+          Conversely, the output from SymPy must be translated back into math
           expressions usable by the editor.  SymPy can perform its own
           translation into LaTeX code, but that comes with a loss of symbolic structure.
           The output of these symbolic commands cannot be edited with
           <a href="#help_dissect">dissect mode</a> or destructured with
           commands such as <span class="k">/</span><span class="k">z</span>
-          <em>(dissolve)</em>.  They can still be combined with other expressions
-          as usual, though.  This loss of structure is indicated by a blue-green tint on
-          the expression.
-          <strong>NOTE:</strong> This LaTeX conversion is only being done as a
-          temporary stopgap.  In a future update, SymPy expressions will be
-          converted fully back into editor objects.
+          <em>(dissolve)</em>.  They can however still be combined with other expressions
+          as usual.  This loss of structure is indicated by a blue-green tint on
+          the expression, indicating that is a <em>SymPy object</em> rather than
+          a normal editor expression.
         </li>
       </ul>
       <p>
@@ -2508,10 +2633,24 @@
         performs general <em>expression evaluation</em> through SymPy.
         Arithmetic expressions such as <code>1+2 \Rightarrow 3</code>
         and <code>\sqrt{16} \Rightarrow 4</code> will be evaluated, default simplifications
-        performed (such as combining like terms) and also a variety of math notation
+        performed (such as combining like terms) and a variety of math notation
         will be interpreted:
       </p>
       <ul>
+        <li>
+          Variables and function names
+          like <code>x, \alpha, f{(t)}, y_n, \boldsymbol{z}</code> -
+          Greek letters, subscripts, and bolding (via <span class="k">]</span>)
+          are allowed
+        </li>
+        <li>
+          Common math functions such as
+          <code>\sin{2\pi t}</code> or <code>\operatorname{erf}{(x)}</code>
+        </li>
+        <li>
+          Traditional squared/inverse notation for trigonometric functions:
+          <code>\sin^2{\theta}, \tan^{-1}{x}</code>
+        </li>
         <li>
           Complex conjugation: <code>\overline{x}</code>
           or <code>x^{*}</code>, e.g.:
@@ -2523,9 +2662,19 @@
         </li>
         <li>
           Degrees notation: <code>{45}^{\circ} \Rightarrow \pi/4</code>
+          (degrees symbol can be attached with <span class="k">.</span><span class="k">,</span>)
         </li>
         <li>Indefinite integrals: <code>\int x^2\,dx \Rightarrow x^3/3</code></li>
         <li>Definite integrals: <code>\int_0^{\pi/3} \tan{x}\,dx \Rightarrow \ln{2}</code></li>
+        <li>
+          Kronecker delta: <code>\delta_{ij}</code>
+          or <code>\delta_{i,j}</code>
+        </li>
+        <li>
+          Levi-Civita alternating symbol: <code>\epsilon_{ijk}</code>
+          or <code>\epsilon_{i,j,k}</code>
+        </li>
+        <li>Heaviside step function: <code>\theta{(x)}</code></li>
         <li>Dirac delta distribution and its &quot;derivatives&quot;:
           <code>\delta{(x)}, \delta^\prime{(x)}</code>, etc. inside integrals:
           <ul>
@@ -2534,10 +2683,6 @@
             <li><code>\int\delta^{\prime}{\left(x-x_0\right)}f{\left(x\right)}\,dx
                 \Rightarrow -\theta{\left(x - x_{0}\right)} \frac{d}{d x_{0}} f{\left(x_{0} \right)}</code></li>
           </ul>
-          (<code>\theta{(x)}</code> being the Heaviside step function)
-        </li>
-        <li>
-          Levi-Civita alternating symbol: <code>\epsilon_{ijk}</code>
         </li>
         <li>
           Derivatives:
@@ -2549,13 +2694,19 @@
               <code>(x^2 + c)^\prime \Rightarrow 2x</code>
               (assumes <code>x</code> is the variable)
             </li>
+            <li>
+              <code>f^{\prime}{(x)}</code> for &quot;generic&quot; functions
+            </li>
+            <li>
+              <code>f^{(n)}{(x)}</code> to indicate the <code>n</code>-th derivative
+            </li>
           </ul>
         </li>
         <li>Summations: <code>\sum_{k\ge1}\frac{1}{k^2} \Rightarrow \pi^2/6</code></li>
         <li>Products: <code>\prod^2_{k=0}(x+k) \Rightarrow x(x+1)(x+2)</code></li>
         <li>Limits: <code>\lim_{x\to 0} \frac{\sin x}{x} \Rightarrow 1</code></li>
         <li>
-          &quot;Where&quot; notation, such as:
+          &quot;Where&quot; notation:
           <code>\left. \frac{\cos{x}}{x} \right\vert_{x=\pi}</code>
           (<span class="k">/</span><span class="k">|</span> can create this)
         </li>
@@ -2575,6 +2726,8 @@
               (Newton notation - defaults to <code>x(\boldsymbol{t}))</code>
             </li>
           </ul>
+          You can specify the independent variable explicitly by writing it out for at least
+          one of the dependent variables: <code>\ddot{x}+\omega^2x(\lambda)=0</code>
         </li>
         <li>
           Matrix and vector arithmetic, for example:
@@ -2582,11 +2735,18 @@
             \Rightarrow \begin{bmatrix} -1 & 0\\0 & -1\end{bmatrix}</code>
           and <code>\det{\begin{bmatrix} a & b\\c & d\end{bmatrix}}
             \Rightarrow ad-bc</code>
+          (use <span class="k">/</span><span class="k">f</span><span class="k">d</span>
+          to get the <code>\det</code>)
         </li>
       </ul>
 
       <p><strong>Common Symbolic Actions:</strong></p>
       <ul class="keybindings">
+        <li>
+          <span class="k">#</span>
+          <code>x \Rightarrow \mathtt{S(x)}</code> -
+          Evaluate an expression with SymPy, as described above.
+        </li>
         <li>
           <span class="k">=</span>
           <code>x \Rightarrow \mathtt{N(x)}</code> -
@@ -2609,23 +2769,23 @@
         </li>
         <li>
           <span class="k">d</span>
-          <code>f\Rightarrow f'</code>:
+          <code>f\Rightarrow \mathtt{diff(f)}</code>:
           Differentiate an expression, guessing the independent variable from context.
         </li>
         <li>
           <span class="k">D</span>
-          <code>f\enspace x\Rightarrow f'(x)</code>:
+          <code>f\enspace x\Rightarrow \mathtt{diff(f, x)}</code>:
           Differentiate <code>f(x)</code> with respect to the specified independent variable.
         </li>
         <li>
           <span class="k">i</span>
-          <code>f\Rightarrow \int f(x)\,dx</code>:
+          <code>f\Rightarrow \mathtt{integrate(f)}</code>:
           Indefinite integral (antiderivative/primitive) of an expression, guessing the
           independent variable.  The constant of integration is omitted.
         </li>
         <li>
           <span class="k">I</span>
-          <code>f\enspace x\Rightarrow \int f(x)\,dx</code>:
+          <code>f\enspace x\Rightarrow \mathtt{integrate(f, x)}</code>:
           Indefinite integral <code>\int f(x)\, dx</code> using the specified independent variable.
         </li>
         <li>
@@ -2634,31 +2794,30 @@
           <code>x^2-2x+1 \Rightarrow (x-1)^2</code>
         </li>
         <li>
+          <span class="k">x</span>
+          <code>f\Rightarrow \mathtt{expand(f)}</code>:
+          <code>(x-1)^2 \Rightarrow x^2-2x+1</code>
+        </li>
+        <li>
           <span class="k">s</span>
           <code>f\Rightarrow \mathtt{simplify(f)}</code>
           - Apply general expression simplification rules.
         </li>
         <li>
           <span class="k">v</span>
-          <code>f \Rightarrow \mathtt{solve(f)}</code> -
-          Try to sol<strong>v</strong>e an equation (or try to find the zeroes of
-          an expression like <code>x^2-3</code>).  The variable to be solved for
-          is guessed from context.
-          <code>x^2 = 3 \Rightarrow -\sqrt{3}, \sqrt{3}</code>.
+          <code>f\enspace x \Rightarrow \mathtt{solve(f, x)}</code> -
+          Try to sol<strong>v</strong>e an equation for the given variable
+          (or try to find the zeroes of an expression like <code>x^2-3</code>).
           If there are multiple solutions, they will be grouped into an array structure which can be
           split apart with the <span class="k">/</span><span class="k">z</span> (dissolve) command if needed.
-        </li>
-        <li>
-          <span class="k">V</span>
-          <code>f\enspace x \Rightarrow \mathtt{solve(f, x)}</code> -
-          Like <span class="k">v</span>, but the variable to be solved for
-          is given explicitly:
-          <code>x=c^2 \enspace c \Rightarrow -\sqrt{x}, \sqrt{x}</code>
-        </li>
-        <li>
-          <span class="k">x</span>
-          <code>f\Rightarrow \mathtt{expand(f)}</code>:
-          <code>(x-1)^2 \Rightarrow x^2-2x+1</code>
+          <br><strong>Simultaneous equations:</strong>
+          To solve two or more equations simultaneously, place the equations in an
+          <em>aligned structure</em> using the
+          <span class="k">|</span><span class="k">a</span> <em>(align)</em>
+          or <span class="k">|</span><span class="k">g</span> <em>(gather)</em>
+          commands.  Then place the variables to be solved for into a row or column
+          matrix with, for example, the <span class="k">|</span><span class="k">2</span><span class="k">[</span>
+          command (which builds a <code>1\times 2</code> row matrix).
         </li>
         <li>
           <span class="k">y</span>
@@ -3264,7 +3423,7 @@
         </li>
         <li>
           <span class="k">E</span>
-          Toggle E-ink mode, which adjusts some colors and styling to improve
+          Toggle <strong>E</strong>-ink mode, which adjusts some colors and styling to improve
           display on E-ink devices.
         </li>
         <li>
@@ -3292,6 +3451,8 @@
           For example, concatenating <code>a+b</code> and <code>c+d</code> yields <code>(a+b)(c+d)</code>.
           <span class="k">$</span><span class="k">)</span>
           disables this behavior to yield <code>a+bc+d</code> instead.
+          <strong>NOTE:</strong> When concatenating expressions with <span class="k">&nbsp;</span> <em>(space)</em>,
+          autoparenthesization can be suppressed manually by using <span class="k">Shift Space</span> instead.
         </li>
         <li>
           <span class="k">(</span>
